@@ -160,6 +160,15 @@ endif
 $(call inherit-product, device/epam/aosp-xenvm-trout/build/graphics.mk)
 LOCAL_GNSS_PRODUCT_PACKAGE = com.android.hardware.gnss.xenvm
 $(call inherit-product, device/google/trout/aosp_trout_arm64.mk)
+
+# Cuttlefish auto/aosp_cf.mk sets LOCAL_SENSOR_PRODUCT_PACKAGE unconditionally
+# to com.android.hardware.sensors. Install our sensor packages explicitly and
+# use phony_override_packages to remove the inherited sensors APEX.
+PRODUCT_PACKAGES += \
+    android.hardware.sensors-service.multihal \
+    android.hardware.sensors-service.multihal.rc \
+    android.hardware.sensors@2.1-Google-IIO-Subhal
+
 $(call inherit-product, device/epam/aosp-xenvm-trout/aosp_xenvm_trout_common.mk)
 $(call inherit-product, device/epam/aosp-xenvm-trout/optee/optee.mk)
 
