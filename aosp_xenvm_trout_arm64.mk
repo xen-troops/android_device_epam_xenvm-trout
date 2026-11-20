@@ -159,6 +159,18 @@ endif
 
 $(call inherit-product, device/epam/aosp-xenvm-trout/build/graphics.mk)
 LOCAL_GNSS_PRODUCT_PACKAGE = com.android.hardware.gnss.xenvm
+
+# Select the product sub-HAL list before inheriting Trout so this copy wins the
+# shared vendor destination.
+# Google IIO SensorsSubHal::setOperationMode() accepts DATA_INJECTION even
+# when its sensors do not advertise injection support. See
+# device/google/trout/hal/sensors/2.1/SensorsSubHal.cpp.
+# VtsAidlHalSensorsTargetTest (SensorsAidlTest.SetOperationMode) expects an
+# unsupported-operation or illegal-argument error in this case. Load the policy
+# sub-HAL first so it rejects the request before Google IIO changes mode.
+PRODUCT_COPY_FILES += \
+    device/epam/aosp-xenvm-trout/hals/sensors/policy/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
+
 $(call inherit-product, device/google/trout/aosp_trout_arm64.mk)
 
 # Cuttlefish auto/aosp_cf.mk sets LOCAL_SENSOR_PRODUCT_PACKAGE unconditionally
@@ -167,6 +179,7 @@ $(call inherit-product, device/google/trout/aosp_trout_arm64.mk)
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     android.hardware.sensors-service.multihal.rc \
+    android.hardware.sensors@2.1-Xenvm-Policy-Subhal \
     android.hardware.sensors@2.1-Google-IIO-Subhal
 
 $(call inherit-product, device/epam/aosp-xenvm-trout/aosp_xenvm_trout_common.mk)
