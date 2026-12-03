@@ -42,6 +42,10 @@ LOCAL_AUDIO_PROPERTIES ?= \
 
 PRODUCT_PACKAGES += audio.primary.caremu-ext
 
+# The audio HAL (hal_audio_cuttlefish) looks for /vendor/etc/audio_effects.xml
+PRODUCT_COPY_FILES += \
+    frameworks/av/media/libeffects/data/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
+
 # Packages that will disable inherited ones
 PRODUCT_PACKAGES += phony_override_packages
 
