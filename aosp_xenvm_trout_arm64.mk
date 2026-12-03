@@ -94,6 +94,8 @@ PRODUCT_PACKAGES += CarServiceOverlayXenVm
 # Default launcher package for secondary display for multi-display and multi-user support
 PRODUCT_PACKAGES += com.android.car.carlauncher
 
+PRODUCT_PACKAGES += FrameworkResOverlayXenVm
+
 # ---- Multi-display / Multi-user (UserPicker) configuration ----
 # Enable visible background users on secondary displays.
 # This is the key property that gates UserPicker, CarUserService callbacks,
