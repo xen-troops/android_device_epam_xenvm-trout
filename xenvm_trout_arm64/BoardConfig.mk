@@ -51,6 +51,9 @@ BOARD_BOOTCONFIG += androidboot.cf_devcfg=1
 # Add WiFi configuration for VirtWifi network
 BOARD_BOOTCONFIG += androidboot.wifi_mac_prefix=5554
 
+# Define exact hwwcomposer
+BOARD_BOOTCONFIG += androidboot.vendor.apex.com.android.hardware.graphics.composer=com.android.hardware.graphics.composer.drm_hwcomposer.apex
+
 # Override trout cmdline
 BOARD_KERNEL_CMDLINE = enforcing=0
 BOARD_KERNEL_CMDLINE += mac80211_hwsim.radios=0
