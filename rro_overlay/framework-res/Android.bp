@@ -1,0 +1,5 @@
+runtime_resource_overlay {
+    name: "FrameworkResOverlayXenVm",
+    vendor: true,
+    resource_dirs: ["res"],
+}
