@@ -54,6 +54,11 @@ BOARD_BOOTCONFIG += androidboot.wifi_mac_prefix=5554
 # Define exact hwwcomposer
 BOARD_BOOTCONFIG += androidboot.vendor.apex.com.android.hardware.graphics.composer=com.android.hardware.graphics.composer.drm_hwcomposer.apex
 
+# Needed by cts VtsBootloaderTest#BootloaderSetDdrSizeProperty
+# DomA RAM size is defined in the Xen domain config. If you change it there,
+# update androidboot.ddr_size here as well.
+BOARD_BOOTCONFIG += androidboot.ddr_size=8192MB
+
 # Override trout cmdline
 BOARD_KERNEL_CMDLINE = enforcing=0
 BOARD_KERNEL_CMDLINE += mac80211_hwsim.radios=0
