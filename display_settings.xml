@@ -24,6 +24,7 @@
     <!-- Display settings for 2nd Home -->
     <display name="local:1"
         shouldShowSystemDecors="false"
+        isHomeSupported="true"
         shouldShowIme="true"
         shouldShowWithInsecureKeyguard="true"
         forcedDensity="160" />
