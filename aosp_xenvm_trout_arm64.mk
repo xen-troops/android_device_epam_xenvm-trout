@@ -157,6 +157,9 @@ else
 $(error Unsupported CAMERA_HAL_TYPE '$(CAMERA_HAL_TYPE)', expected 'c2' or 'evs')
 endif
 
+#Enable 16KB page size
+PRODUCT_16K_DEVELOPER_OPTION := true
+
 $(call inherit-product, device/epam/aosp-xenvm-trout/build/graphics.mk)
 LOCAL_GNSS_PRODUCT_PACKAGE = com.android.hardware.gnss.xenvm
 $(call inherit-product, device/google/trout/aosp_trout_arm64.mk)
