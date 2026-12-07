@@ -67,4 +67,8 @@
          not set, secondary home launcher can be replaced by user. -->
     <!-- <bool name ="config_useSystemProvidedLauncherForSecondary">true</bool> -->
 
+    <!-- Default state of the ADAS GNSS location switch. GAS [G-0-842]: MUST be false until a
+         location-powered ADAS app has been registered. -->
+    <bool name="config_defaultAdasGnssLocationEnabled">false</bool>
+
 </resources>

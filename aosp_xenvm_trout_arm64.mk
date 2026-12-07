@@ -89,6 +89,10 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.activities_on_secondary_displays.xml:system/etc/permissions/android.software.activities_on_secondary_displays.xml
 
+# Car Ready Mobile Apps (CaRMA) Phase 2 feature flag, GAS [G-0-925]
+PRODUCT_COPY_FILES += \
+    device/epam/aosp-xenvm-trout/conf/com.google.android.automotive.software.car_ready_mobile_apps.phase2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.google.android.automotive.software.car_ready_mobile_apps.phase2.xml
+
 # CarService RRO overlay for multi-display support
 PRODUCT_PACKAGES += CarServiceOverlayXenVm
 # Default launcher package for secondary display for multi-display and multi-user support
@@ -107,6 +111,10 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += fw.visible_bg_users=true
 
 PRODUCT_PACKAGES += \
     SettingsProviderOverlayXenVm
+
+# Seed Settings.Global.car_data_subscription_status (GAS [G-0-568]) so the key
+# exists on a fresh flash. 1 = none, 2 = trial, 3 = active; defaults to 2.
+PRODUCT_PACKAGES += car_data_subscription_init_xenvm
 
 # Auto-populate 1 passenger user so display 1 shows UserPicker at boot
 # (same as Cuttlefish auto_md reference)
