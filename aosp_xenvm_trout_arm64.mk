@@ -1,10 +1,6 @@
-# TARGET_PREBUILT_KERNEL - environment variable which could contain path to the prebuilt kernel.
-ifneq ($(TARGET_PREBUILT_KERNEL),)
-   # Set TARGET_KERNEL_PATH variable which defines which kernel will be used in trout device.
-   TARGET_KERNEL_PATH := $(TARGET_PREBUILT_KERNEL)
+GKI_PREBUILT_DIR   ?= vendor/google/gki
 
-   TARGET_KERNEL_USE := 6.1
-endif
+TARGET_KERNEL_PATH := $(GKI_PREBUILT_DIR)/Image
 
 PRODUCT_VENDOR_PROPERTIES += \
    dalvik.vm.usejit=false \

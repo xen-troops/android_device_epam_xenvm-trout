@@ -1,26 +1,39 @@
 
 TARGET_USERDATAIMAGE_PARTITION_SIZE := 21474836480 # 20 GiB
 
-ifneq ($(TARGET_PREBUILT_MODULES_DIR),)
-    SYSTEM_DLKM_SRC := $(TARGET_PREBUILT_MODULES_DIR)
-endif
+SYSTEM_DLKM_SRC := $(GKI_PREBUILT_DIR)
 
 include device/google/trout/trout_arm64/BoardConfig.mk
 
 # Keep this after trout include
 TARGET_RECOVERY_UI_LIB := librecovery_ui_vm
 
-ifneq ($(TARGET_PREBUILT_MODULES_DIR),)
-    # Set KERNEL_MODULES_PATH to the directory with modules
-    KERNEL_MODULES_PATH := $(TARGET_PREBUILT_MODULES_DIR)
-    BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(filter-out $(TARGET_PREBUILT_MODULES_DIR),$(shell find $(TARGET_PREBUILT_MODULES_DIR) -type f -name *.ko))
-    # Automatically load everything EXCEPT the following modules
-    BOARD_MODULES_FILTEROUT = %/disfwk_fe.ko %/snd-aloop.ko %/camfwk_fe.ko %/vivid.ko %/virtio-media.ko
-    BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD = $(filter-out $(BOARD_MODULES_FILTEROUT), $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES))
-    BOARD_VENDOR_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES)
-    BOARD_VENDOR_KERNEL_MODULES_LOAD := $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
+ifeq ($(TARGET_PREBUILT_MODULES_DIR),)
+$(error TARGET_PREBUILT_MODULES_DIR is not set)
 endif
 
+VENDOR_MODULES_DIR := $(TARGET_PREBUILT_MODULES_DIR)
+
+# GKI modules needed in the first boot stage
+GKI_RAMDISK_MODULES := virtio_pci_legacy_dev.ko virtio_pci_modern_dev.ko virtio_pci.ko \
+                       virtio_blk.ko virtio_console.ko virtio_balloon.ko \
+                       vmw_vsock_virtio_transport.ko
+
+GKI_ALL_MODULES := $(notdir $(wildcard $(GKI_PREBUILT_DIR)/*.ko))
+
+# Vendor modules, excluding those already provided by GKI
+VENDOR_MODULES := $(filter-out $(addprefix %/,$(GKI_ALL_MODULES)), \
+                      $(shell find $(VENDOR_MODULES_DIR) -type f -name '*.ko'))
+
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := \
+    $(addprefix $(GKI_PREBUILT_DIR)/,$(GKI_RAMDISK_MODULES)) \
+    $(VENDOR_MODULES)
+
+# Automatically load everything EXCEPT the following modules
+BOARD_MODULES_FILTEROUT = %/disfwk_fe.ko %/snd-aloop.ko %/camfwk_fe.ko %/vivid.ko %/virtio-media.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD = $(filter-out $(BOARD_MODULES_FILTEROUT), $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES))
+BOARD_VENDOR_KERNEL_MODULES := $(VENDOR_MODULES)
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out $(BOARD_MODULES_FILTEROUT), $(VENDOR_MODULES))
 
 BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
 BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
