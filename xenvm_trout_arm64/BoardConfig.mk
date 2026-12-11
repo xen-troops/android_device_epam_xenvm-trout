@@ -30,7 +30,7 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES := \
     $(VENDOR_MODULES)
 
 # Automatically load everything EXCEPT the following modules
-BOARD_MODULES_FILTEROUT = %/disfwk_fe.ko %/snd-aloop.ko %/camfwk_fe.ko %/vivid.ko %/virtio-media.ko
+BOARD_MODULES_FILTEROUT = %/disfwk_fe.ko %/snd-aloop.ko %/camfwk_fe.ko %/vivid.ko %/virtio-media.ko %/scmi_transport_virtio.ko %/scmi_iio.ko
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD = $(filter-out $(BOARD_MODULES_FILTEROUT), $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES))
 BOARD_VENDOR_KERNEL_MODULES := $(VENDOR_MODULES)
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter-out $(BOARD_MODULES_FILTEROUT), $(VENDOR_MODULES))
