@@ -45,6 +45,10 @@ BUILD_OPTEE_MK := $(OPTEE_OS_DIR)/mk/aosp_optee.mk
 $(call soong_config_set,optee_client,cfg_gp_sockets,true)
 $(call soong_config_set,optee_client,cfg_tee_supp_plugins,true)
 
+# Keep the REE FS secure storage off /data: the TAs of early_hal services
+# (KeyMint) open it before /data is mounted
+$(call soong_config_set,optee_client,cfg_tee_fs_parent_path,/mnt/vendor/persist/tee)
+
 PRODUCT_PACKAGES += \
         tee-supplicant \
         libteec
@@ -85,3 +89,37 @@ PRODUCT_PACKAGES += \
 # nil-UUID TA (xtest regression_1043): OP-TEE must refuse to load it
 PRODUCT_PACKAGES += \
     00000000-0000-0000-0000-000000000000.ta
+
+# Gatekeeper HAL backed by the OP-TEE Rust Gatekeeper TA
+# (replaces the cuttlefish gatekeeper APEXes, see phony_override/Android.mk)
+PRODUCT_PACKAGES += android.hardware.gatekeeper-service.optee.rust
+
+# Gatekeeper TA (Rust) used by the HAL above
+PRODUCT_PACKAGES += 4d573443-6a56-4272-ac6f-2425af9ef9bb.ta
+
+# VTS GateKeeper test binary (for on-device debugging)
+PRODUCT_PACKAGES_DEBUG += VtsHalGatekeeperTargetTest
+
+# KeyMint HAL (IKeyMintDevice, IRemotelyProvisionedComponent, ISecureClock,
+# ISharedSecret) backed by the OP-TEE Rust KeyMint TA
+# (replaces the cuttlefish keymint APEXes, see phony_override/Android.mk)
+PRODUCT_PACKAGES += android.hardware.security.keymint-service.optee.rust
+
+# KeyMint TA (Rust) used by the HAL above
+PRODUCT_PACKAGES += dba51a17-0563-11e7-93b1-6fa7b0071a51.ta
+
+# Factory reset: vold calls deleteAllKeys on the first boot after
+# /metadata is wiped. Inherited from cuttlefish, set here as the
+# KeyMint TA relies on it to drop its secure deletion secrets.
+PRODUCT_VENDOR_PROPERTIES += ro.crypto.metadata_init_delete_all_keys.enabled=true
+
+# Provisions the KeyMint attestation IDs, once per device
+PRODUCT_PACKAGES += keymint-optee-provision-ids
+
+# VTS KeyMint, SecureClock, SharedSecret and RemotelyProvisionedComponent
+# test binaries (for on-device debugging)
+PRODUCT_PACKAGES_DEBUG += \
+    VtsAidlKeyMintTargetTest \
+    VtsAidlSecureClockTargetTest \
+    VtsAidlSharedSecretTargetTest \
+    VtsHalRemotelyProvisionedComponentTargetTest
