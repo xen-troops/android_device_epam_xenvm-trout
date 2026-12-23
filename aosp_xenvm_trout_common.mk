@@ -53,5 +53,7 @@ PRODUCT_COPY_FILES += \
     device/epam/aosp-xenvm-trout/shared/config/fstab.trout_xenvm:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.trout_xenvm
 
 PRODUCT_VENDOR_PROPERTIES += vendor.ser.gnss-uart=/dev/vport2p2
+#Add OEM keys - required by ATS suites
+PRODUCT_VENDOR_PROPERTIES +=  ro.oem.key1=AAE01RCARX5H1REFBOARD
 
 PRODUCT_PACKAGES += xenvm_overlay_connectivity
