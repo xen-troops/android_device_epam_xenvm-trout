@@ -91,5 +91,11 @@ PRODUCT_COPY_FILES := $(filter-out \
     device/google/trout/product_files/vendor/etc/automotive/evs/evs_configuration_override.xml:%, \
     $(PRODUCT_COPY_FILES))
 
+# Exclude Trout-specific fstab files from the generic ramdisk for VTS compliance
+PRODUCT_COPY_FILES := $(filter-out \
+    device/google/trout/product_files/fstab.trout:$(TARGET_COPY_OUT_RAMDISK)/fstab.trout \
+    device/google/trout/product_files/fstab.trout:$(TARGET_COPY_OUT_RAMDISK)/first_stage_ramdisk/fstab.trout, \
+    $(PRODUCT_COPY_FILES))
+
 BOARD_SHIPPING_API_LEVEL := 202604
 
