@@ -71,6 +71,14 @@ PRODUCT_COPY_FILES += \
     vendor/prebuilts/renesas/firmware/rcar_gen5_pcie6_dccm.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/rcar_gen5_pcie6_dccm.bin \
     vendor/prebuilts/renesas/firmware/rcar_gen5_pcie6_iccm.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/rcar_gen5_pcie6_iccm.bin
 
+# RTL8821AU USB Wi-Fi (TP-Link 2357:0120, rtw88_8821au) firmware.
+# rtw88 modules are loaded from the vendor ramdisk in first stage and the
+# USB device probes immediately, so the firmware must be in the ramdisk.
+# Also install to /vendor/firmware for re-probe after second stage.
+PRODUCT_COPY_FILES += \
+    device/epam/aosp-xenvm-trout/wifi/firmware/rtw88/rtw8821a_fw.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/rtw88/rtw8821a_fw.bin \
+    device/epam/aosp-xenvm-trout/wifi/firmware/rtw88/rtw8821a_fw.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/rtw88/rtw8821a_fw.bin
+
 # Display settings for multi-display support
 # Must be before the emulator's vendor.mk.
 PRODUCT_COPY_FILES += \

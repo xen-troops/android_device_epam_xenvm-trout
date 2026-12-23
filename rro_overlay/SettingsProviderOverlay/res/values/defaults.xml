@@ -1,3 +1,7 @@
 <resources>
     <bool name="def_bluetooth_on">false</bool>
+    <!-- Enabling this files a background Wi-Fi internet request: Wi-Fi stays connected alongside eth0 without
+         becoming the default network, and remains ready as an immediate fallback when
+         eth0 loses connectivity. -->
+    <bool name="def_enable_wifi_always_requested">true</bool>
 </resources>
