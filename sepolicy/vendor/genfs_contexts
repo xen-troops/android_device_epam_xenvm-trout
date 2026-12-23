@@ -8,3 +8,13 @@ genfscon sysfs /devices/platform/uevent u:object_r:sysfs_gpu:s0
 
 # virtio system disk: init writes queue/discard_max_bytes
 genfscon sysfs /devices/platform/33000000.pcie/pci0000:00/0000:00:01.0/virtio0/block/vda/queue/discard_max_bytes u:object_r:sysfs_block_discard:s0
+
+# USB root hubs under the virtual USB host controller
+genfscon sysfs /devices/platform/vhci_hcd.0/usb1 u:object_r:sysfs_usb:s0
+genfscon sysfs /devices/platform/vhci_hcd.0/usb2 u:object_r:sysfs_usb:s0
+genfscon sysfs /devices/platform/vhci_hcd.0/usb3 u:object_r:sysfs_usb:s0
+genfscon sysfs /devices/platform/vhci_hcd.0/usb4 u:object_r:sysfs_usb:s0
+
+# USB root hubs under the QEMU xHCI controller
+genfscon sysfs /devices/platform/33000000.pcie/pci0000:00/0000:00:09.0/usb1 u:object_r:sysfs_usb:s0
+genfscon sysfs /devices/platform/33000000.pcie/pci0000:00/0000:00:09.0/usb2 u:object_r:sysfs_usb:s0
