@@ -67,3 +67,4 @@ PRODUCT_COPY_FILES += \
 PRODUCT_VENDOR_PROPERTIES += vendor.ser.gnss-uart=/dev/vport2p2
 
 PRODUCT_PACKAGES += xenvm_overlay_connectivity
+PRODUCT_PACKAGES += com.android.apex.cts.shim
